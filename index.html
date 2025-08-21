@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Configurator Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f8f8f8;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .image-section img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+    .config-section h2 {
+      margin-top: 0;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    .price {
+      margin-top: 25px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #b30000;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background: #333;
+    }
+    @media (max-width: 600px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="image-section">
+      <img src="https://d2j6dbq0eux0bg.cloudfront.net/images/122704789/5113696376.png" alt="Product Image">
+    </div>
+    <div class="config-section">
+      <h2>T7 Trapezbleche</h2>
+
+      <label for="length">Länge (mm):</label>
+      <input type="number" id="length" min="1000" max="12000" placeholder="Enter length in mm">
+
+      <label for="thickness">Blechdicke (mm):</label>
+      <select id="thickness">
+        <option value="0">0.5 mm (no extra)</option>
+        <option value="3">0.6 mm (+3 CHF/m²)</option>
+        <option value="4">0.7 mm (+4 CHF/m²)</option>
+      </select>
+
+      <div class="price">Total Price: CHF <span id="price">0.00</span></div>
+
+      <button>Add to Cart</button>
+    </div>
+  </div>
+
+  <script>
+    const lengthInput = document.getElementById("length");
+    const thicknessSelect = document.getElementById("thickness");
+    const priceOutput = document.getElementById("price");
+
+    const basePrice = 22;  // CHF per m²
+    const fixedWidth = 1.21; // meters
+
+    function calculatePrice() {
+      const lengthMm = parseFloat(lengthInput.value);
+      const surcharge = parseFloat(thicknessSelect.value);
+
+      if (!lengthMm || lengthMm < 1000 || lengthMm > 12000) {
+        priceOutput.textContent = "0.00";
+        return;
+      }
+
+      const lengthM = lengthMm / 1000;
+      const area = lengthM * fixedWidth;
+      const baseCost = area * basePrice;
+      const surchargeCost = area * surcharge;
+      const total = baseCost + surchargeCost;
+
+      priceOutput.textContent = total.toFixed(2);
+    }
+
+    lengthInput.addEventListener("input", calculatePrice);
+    thicknessSelect.addEventListener("change", calculatePrice);
+  </script>
+</body>
+</html>
